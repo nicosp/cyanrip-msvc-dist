@@ -56,6 +56,8 @@ Proposed upstream, waiting for review or a merge:
 | libcdio | [libcdio-C#127](https://github.com/libcdio/libcdio-C/issues/127): a Meson build alongside autotools (agreed; PR to follow once the open PRs are reviewed) |
 | libcdio | [libcdio-C#128](https://github.com/libcdio/libcdio-C/pull/128): define `iso9660_find_fs_lsn` on every platform, and deprecate it |
 | libcdio | [libcdio-C#130](https://github.com/libcdio/libcdio-C/pull/130): find a CUE sheet's files next to it on Windows |
+| libcdio | [libcdio-C#135](https://github.com/libcdio/libcdio-C/pull/135): drop the redundant declarations, and warn about new ones (`-Wredundant-decls`) |
+| libcdio-paranoia | [libcdio-paranoia#72](https://github.com/libcdio/libcdio-paranoia/pull/72): drop the redundant declarations, and warn about new ones (`-Wredundant-decls`) |
 | libmusicbrainz | [libmusicbrainz#22](https://github.com/metabrainz/libmusicbrainz/pull/22): replace libneon with libcurl, reuse connections, and set curl up on first use (the `msvc-fixes` branch is based on it) |
 | cyanrip | [cyanrip#153](https://github.com/cyanreg/cyanrip/pull/153): complete pregap detection (the `msvc` branch is based on it) |
 | cyanrip | [cyanrip#170](https://github.com/cyanreg/cyanrip/pull/170): rip disc images without paranoia by default |
