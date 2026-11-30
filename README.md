@@ -54,10 +54,9 @@ Proposed upstream, waiting for review or a merge:
 | Project | Change |
 |---|---|
 | libcdio | [libcdio-C#127](https://github.com/libcdio/libcdio-C/issues/127): a Meson build alongside autotools (agreed; PR to follow once the open PRs are reviewed) |
-| libcdio | [libcdio-C#128](https://github.com/libcdio/libcdio-C/pull/128): define `iso9660_find_fs_lsn` on every platform, and deprecate it |
-| libcdio | [libcdio-C#130](https://github.com/libcdio/libcdio-C/pull/130): find a CUE sheet's files next to it on Windows |
+| libcdio | [libcdio-C#128](https://github.com/libcdio/libcdio-C/pull/128): define `iso9660_find_fs_lsn` on every platform, and deprecate it (merged; the `export-macros` branch still carries it until it is rebased) |
+| libcdio | [libcdio-C#130](https://github.com/libcdio/libcdio-C/pull/130): find a CUE sheet's files next to it on Windows (merged; the `export-macros` branch still carries it until it is rebased) |
 | libcdio | [libcdio-C#135](https://github.com/libcdio/libcdio-C/pull/135): drop the redundant declarations, and warn about new ones (`-Wredundant-decls`) |
-| libcdio-paranoia | [libcdio-paranoia#72](https://github.com/libcdio/libcdio-paranoia/pull/72): drop the redundant declarations, and warn about new ones (`-Wredundant-decls`) |
 | libmusicbrainz | [libmusicbrainz#22](https://github.com/metabrainz/libmusicbrainz/pull/22): replace libneon with libcurl, reuse connections, and set curl up on first use (the `msvc-fixes` branch is based on it) |
 | cyanrip | [cyanrip#153](https://github.com/cyanreg/cyanrip/pull/153): complete pregap detection (the `msvc` branch is based on it) |
 | cyanrip | [cyanrip#170](https://github.com/cyanreg/cyanrip/pull/170): rip disc images without paranoia by default |
@@ -82,6 +81,7 @@ In upstream now, so the branches no longer carry them as their own commits:
 | libcdio-paranoia | [libcdio-paranoia#66](https://github.com/libcdio/libcdio-paranoia/pull/66): build with MSVC |
 | libcdio-paranoia | [libcdio-paranoia#67](https://github.com/libcdio/libcdio-paranoia/pull/67): distribute the test data that `toc` and `check_paranoia.sh` use |
 | libcdio-paranoia | [libcdio-paranoia#68](https://github.com/libcdio/libcdio-paranoia/pull/68): LF line endings on Windows, and `pod2c.pl` stripping CRLF |
+| libcdio-paranoia | [libcdio-paranoia#72](https://github.com/libcdio/libcdio-paranoia/pull/72): drop the redundant declarations, and warn about new ones (`-Wredundant-decls`) |
 
 ## Getting the sources
 
