@@ -80,12 +80,16 @@ In upstream now, so the branches no longer carry them as their own commits:
 | libcdio | [libcdio-C#128](https://github.com/libcdio/libcdio-C/pull/128): define `iso9660_find_fs_lsn` on every platform, and deprecate it |
 | libcdio | [libcdio-C#130](https://github.com/libcdio/libcdio-C/pull/130): find a CUE sheet's files next to it on Windows |
 | libcdio | [libcdio-C#135](https://github.com/libcdio/libcdio-C/pull/135): drop the redundant declarations, and warn about new ones (`-Wredundant-decls`) |
+| libcdio | [libcdio-C#137](https://github.com/libcdio/libcdio-C/pull/137): a private struct per image driver |
+| libcdio | [libcdio-C#139](https://github.com/libcdio/libcdio-C/pull/139): `fopen_utf8` renamed `cdio_fopen_utf8` and declared privately, so that a static libcdio links with libFLAC on Windows |
 | libcdio-paranoia | [libcdio-paranoia#64](https://github.com/libcdio/libcdio-paranoia/pull/64): declare `getopt` with its prototype, for C23 compilers |
 | libcdio-paranoia | [libcdio-paranoia#65](https://github.com/libcdio/libcdio-paranoia/pull/65): `jitter_read` doesn't use bytes the read didn't fill |
 | libcdio-paranoia | [libcdio-paranoia#66](https://github.com/libcdio/libcdio-paranoia/pull/66): build with MSVC |
 | libcdio-paranoia | [libcdio-paranoia#67](https://github.com/libcdio/libcdio-paranoia/pull/67): distribute the test data that `toc` and `check_paranoia.sh` use |
 | libcdio-paranoia | [libcdio-paranoia#68](https://github.com/libcdio/libcdio-paranoia/pull/68): LF line endings on Windows, and `pod2c.pl` stripping CRLF |
 | libcdio-paranoia | [libcdio-paranoia#72](https://github.com/libcdio/libcdio-paranoia/pull/72): drop the redundant declarations, and warn about new ones (`-Wredundant-decls`) |
+| libcdio-paranoia | [libcdio-paranoia#74](https://github.com/libcdio/libcdio-paranoia/pull/74): two undersized buffers in paranoia (`verify_skip_case`'s root, the sort index) |
+| libcdio-paranoia | [libcdio-paranoia#75](https://github.com/libcdio/libcdio-paranoia/pull/75): cd-paranoia's output buffer overflow, `-M` truncating files, and batch names |
 
 ## Getting the sources
 
