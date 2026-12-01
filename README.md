@@ -90,6 +90,7 @@ In upstream now, so the branches no longer carry them as their own commits:
 | libcdio-paranoia | [libcdio-paranoia#72](https://github.com/libcdio/libcdio-paranoia/pull/72): drop the redundant declarations, and warn about new ones (`-Wredundant-decls`) |
 | libcdio-paranoia | [libcdio-paranoia#74](https://github.com/libcdio/libcdio-paranoia/pull/74): two undersized buffers in paranoia (`verify_skip_case`'s root, the sort index) |
 | libcdio-paranoia | [libcdio-paranoia#75](https://github.com/libcdio/libcdio-paranoia/pull/75): cd-paranoia's output buffer overflow, `-M` truncating files, and batch names |
+| libcdio-paranoia | [libcdio-paranoia#76](https://github.com/libcdio/libcdio-paranoia/pull/76): fail to open a drive with no disc, as cdparanoia does (cd-paranoia no longer loops) |
 
 ## Getting the sources
 
