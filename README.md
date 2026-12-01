@@ -41,9 +41,9 @@ Only in the branches here, so far:
 - libcdio: the export macros (`export-macros`, a branch in libcdio's
   repository, named in [libcdio-C#138](https://github.com/libcdio/libcdio-C/pull/138)
   as a follow-up).
-- libcdio-paranoia:
-  - the Meson build, and its fixes for static linking with `prefer_static`;
-  - the export macros.
+- libcdio-paranoia: the Meson build, with its fixes for static linking
+  with `prefer_static`, and the export macros (`meson-export-symbols`, a
+  branch in [libcdio-paranoia's repository](https://github.com/libcdio/libcdio-paranoia/tree/meson-export-symbols)).
 - libmusicbrainz:
   - the MSVC fixes and export macros;
   - static linking of curl and libxml2 with their own dependencies.

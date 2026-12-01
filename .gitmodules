@@ -4,7 +4,7 @@
 	branch = export-macros
 [submodule "libcdio-paranoia"]
 	path = libcdio-paranoia
-	url = https://github.com/nicosp/libcdio-paranoia.git
+	url = https://github.com/libcdio/libcdio-paranoia.git
 	branch = meson-export-symbols
 [submodule "libmusicbrainz"]
 	path = libmusicbrainz
