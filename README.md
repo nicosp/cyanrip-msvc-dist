@@ -9,7 +9,8 @@
 This repository builds static [cyanrip](https://github.com/cyanreg/cyanrip)
 binaries for Linux (x86-64, musl), macOS (arm64) and Windows (x86-64, with
 both MSVC and MinGW UCRT64). They're built from branches of cyanrip and
-the libraries it needs, which carry the fixes not yet upstream. Among
+the libraries it needs, which carry the fixes not yet upstream (libcdio's
+from a branch in libcdio's own repository, the others' from forks). Among
 them is complete pregap detection
 ([cyanrip#153](https://github.com/cyanreg/cyanrip/pull/153)), which
 upstream's builds don't have yet. Each library is a submodule:
@@ -37,8 +38,11 @@ upstream's builds don't have yet. Each library is a submodule:
 
 Only in the branches here, so far:
 
-- libcdio and libcdio-paranoia:
-  - the Meson builds, and their fixes for static linking with `prefer_static`;
+- libcdio: the export macros (`export-macros`, a branch in libcdio's
+  repository, named in [libcdio-C#138](https://github.com/libcdio/libcdio-C/pull/138)
+  as a follow-up).
+- libcdio-paranoia:
+  - the Meson build, and its fixes for static linking with `prefer_static`;
   - the export macros.
 - libmusicbrainz:
   - the MSVC fixes and export macros;
@@ -53,7 +57,7 @@ Proposed upstream, waiting for review or a merge:
 
 | Project | Change |
 |---|---|
-| libcdio | [libcdio-C#127](https://github.com/libcdio/libcdio-C/issues/127): a Meson build alongside autotools (agreed; the PR is next, the others having been merged) |
+| libcdio | [libcdio-C#138](https://github.com/libcdio/libcdio-C/pull/138): a Meson build alongside autotools, as agreed in [#127](https://github.com/libcdio/libcdio-C/issues/127) (the `export-macros` branch is based on it) |
 | libmusicbrainz | [libmusicbrainz#22](https://github.com/metabrainz/libmusicbrainz/pull/22): replace libneon with libcurl, reuse connections, and set curl up on first use (the `msvc-fixes` branch is based on it) |
 | cyanrip | [cyanrip#153](https://github.com/cyanreg/cyanrip/pull/153): complete pregap detection (the `msvc` branch is based on it) |
 | cyanrip | [cyanrip#170](https://github.com/cyanreg/cyanrip/pull/170): rip disc images without paranoia by default |
