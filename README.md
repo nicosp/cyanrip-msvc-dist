@@ -34,6 +34,8 @@ upstream's builds don't have yet. Each library is a submodule:
 
 ## Upstream status
 
+As of 2 December 2026.
+
 ### Not yet proposed
 
 Only in the branches here, so far:
@@ -44,6 +46,12 @@ Only in the branches here, so far:
 - libcdio-paranoia: the Meson build, with its fixes for static linking
   with `prefer_static`, and the export macros (`meson-export-symbols`, a
   branch in [libcdio-paranoia's repository](https://github.com/libcdio/libcdio-paranoia/tree/meson-export-symbols)).
+  [libcdio-paranoia#81](https://github.com/libcdio/libcdio-paranoia/issues/81)
+  asks whether Meson should replace autotools or sit beside it, and
+  whether to export symbols with macros: rocky prefers replacing, and
+  left it open over the weekend for comment; one reply objects to
+  Python (Meson's) becoming a build requirement. The pull request waits
+  for the outcome.
 - libmusicbrainz:
   - the MSVC fixes and export macros;
   - static linking of curl and libxml2 with their own dependencies.
@@ -57,10 +65,13 @@ Proposed upstream, waiting for review or a merge:
 
 | Project | Change |
 |---|---|
-| libcdio | [libcdio-C#138](https://github.com/libcdio/libcdio-C/pull/138): a Meson build alongside autotools, as agreed in [#127](https://github.com/libcdio/libcdio-C/issues/127) (the `export-macros` branch is based on it) |
+| libcdio | [libcdio-C#138](https://github.com/libcdio/libcdio-C/pull/138): a Meson build alongside autotools, as agreed in [#127](https://github.com/libcdio/libcdio-C/issues/127) (the `export-macros` branch is based on it). rocky means to merge it after three days for comment, unless pbatard or enzo1982 object: about 4 December |
+| libcdio-paranoia | [libcdio-paranoia#77](https://github.com/libcdio/libcdio-paranoia/pull/77): report the re-reads that the drive's cache answered (a draft: rocky will try it once he has a drive to hand) |
 | libmusicbrainz | [libmusicbrainz#22](https://github.com/metabrainz/libmusicbrainz/pull/22): replace libneon with libcurl, reuse connections, and set curl up on first use (the `msvc-fixes` branch is based on it) |
 | cyanrip | [cyanrip#153](https://github.com/cyanreg/cyanrip/pull/153): complete pregap detection (the `msvc` branch is based on it) |
 | cyanrip | [cyanrip#170](https://github.com/cyanreg/cyanrip/pull/170): rip disc images without paranoia by default |
+| cyanrip | [cyanrip#171](https://github.com/cyanreg/cyanrip/pull/171): MinGW static build fixes (cyanrip's own MinGW CI fails without them) |
+| cyanrip | [cyanrip#172](https://github.com/cyanreg/cyanrip/pull/172): check the GitHub Actions for updates with Dependabot |
 | cyanrip | [cyanrip#173](https://github.com/cyanreg/cyanrip/pull/173): don't embed cover art FFmpeg can't read |
 | cyanrip | [cyanrip#174](https://github.com/cyanreg/cyanrip/pull/174): run the image tests in Python's UTF-8 mode |
 | cyanrip | [cyanrip#175](https://github.com/cyanreg/cyanrip/pull/175): FIFO waits re-check their condition after waking |
@@ -82,6 +93,7 @@ In upstream now, so the branches no longer carry them as their own commits:
 | libcdio | [libcdio-C#135](https://github.com/libcdio/libcdio-C/pull/135): drop the redundant declarations, and warn about new ones (`-Wredundant-decls`) |
 | libcdio | [libcdio-C#137](https://github.com/libcdio/libcdio-C/pull/137): a private struct per image driver |
 | libcdio | [libcdio-C#139](https://github.com/libcdio/libcdio-C/pull/139): `fopen_utf8` renamed `cdio_fopen_utf8` and declared privately, so that a static libcdio links with libFLAC on Windows |
+| libcdio | [libcdio-C#140](https://github.com/libcdio/libcdio-C/pull/140): check the GitHub Actions for updates with Dependabot, monthly |
 | libcdio-paranoia | [libcdio-paranoia#64](https://github.com/libcdio/libcdio-paranoia/pull/64): declare `getopt` with its prototype, for C23 compilers |
 | libcdio-paranoia | [libcdio-paranoia#65](https://github.com/libcdio/libcdio-paranoia/pull/65): `jitter_read` doesn't use bytes the read didn't fill |
 | libcdio-paranoia | [libcdio-paranoia#66](https://github.com/libcdio/libcdio-paranoia/pull/66): build with MSVC |
@@ -91,6 +103,7 @@ In upstream now, so the branches no longer carry them as their own commits:
 | libcdio-paranoia | [libcdio-paranoia#74](https://github.com/libcdio/libcdio-paranoia/pull/74): two undersized buffers in paranoia (`verify_skip_case`'s root, the sort index) |
 | libcdio-paranoia | [libcdio-paranoia#75](https://github.com/libcdio/libcdio-paranoia/pull/75): cd-paranoia's output buffer overflow, `-M` truncating files, and batch names |
 | libcdio-paranoia | [libcdio-paranoia#76](https://github.com/libcdio/libcdio-paranoia/pull/76): fail to open a drive with no disc, as cdparanoia does (cd-paranoia no longer loops) |
+| libcdio-paranoia | [libcdio-paranoia#79](https://github.com/libcdio/libcdio-paranoia/pull/79): check the GitHub Actions for updates with Dependabot, monthly |
 
 ## Getting the sources
 
