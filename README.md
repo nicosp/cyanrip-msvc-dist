@@ -34,15 +34,16 @@ upstream's builds don't have yet. Each library is a submodule:
 
 ## Upstream status
 
-As of 2 December 2026.
+As of 7 December 2026.
 
 ### Not yet proposed
 
 Only in the branches here, so far:
 
 - libcdio: the export macros (`export-macros`, a branch in libcdio's
-  repository, named in [libcdio-C#138](https://github.com/libcdio/libcdio-C/pull/138)
-  as a follow-up).
+  repository, on main since the Meson build was merged, and named in
+  [libcdio-C#138](https://github.com/libcdio/libcdio-C/pull/138) as a
+  follow-up).
 - libcdio-paranoia: the Meson build, with its fixes for static linking
   with `prefer_static`, and the export macros (`meson-export-symbols`, a
   branch in [libcdio-paranoia's repository](https://github.com/libcdio/libcdio-paranoia/tree/meson-export-symbols)).
@@ -65,7 +66,7 @@ Proposed upstream, waiting for review or a merge:
 
 | Project | Change |
 |---|---|
-| libcdio | [libcdio-C#138](https://github.com/libcdio/libcdio-C/pull/138): a Meson build alongside autotools, as agreed in [#127](https://github.com/libcdio/libcdio-C/issues/127) (the `export-macros` branch is based on it). rocky means to merge it after three days for comment, unless pbatard or enzo1982 object: about 4 December |
+| libcdio | [libcdio-C#146](https://github.com/libcdio/libcdio-C/pull/146): build and run `testisom2f2` with Meson too (#142 added it to autotools while #138 was open) |
 | libcdio-paranoia | [libcdio-paranoia#77](https://github.com/libcdio/libcdio-paranoia/pull/77): report the re-reads that the drive's cache answered (a draft: rocky will try it once he has a drive to hand) |
 | libmusicbrainz | [libmusicbrainz#22](https://github.com/metabrainz/libmusicbrainz/pull/22): replace libneon with libcurl, reuse connections, and set curl up on first use (the `msvc-fixes` branch is based on it) |
 | cyanrip | [cyanrip#153](https://github.com/cyanreg/cyanrip/pull/153): complete pregap detection (the `msvc` branch is based on it) |
@@ -94,6 +95,9 @@ In upstream now, so the branches no longer carry them as their own commits:
 | libcdio | [libcdio-C#137](https://github.com/libcdio/libcdio-C/pull/137): a private struct per image driver |
 | libcdio | [libcdio-C#139](https://github.com/libcdio/libcdio-C/pull/139): `fopen_utf8` renamed `cdio_fopen_utf8` and declared privately, so that a static libcdio links with libFLAC on Windows |
 | libcdio | [libcdio-C#140](https://github.com/libcdio/libcdio-C/pull/140): check the GitHub Actions for updates with Dependabot, monthly |
+| libcdio | [libcdio-C#141](https://github.com/libcdio/libcdio-C/pull/141): the types MSVC flags as mismatched in the drivers and MMC, and `flag_t` deprecated for `cdio_track_flag` |
+| libcdio | [libcdio-C#142](https://github.com/libcdio/libcdio-C/pull/142): `iso9660_get_mode2form2_size()`, the size of a Mode 2 Form 2 file such as a Video CD's MPEG streams |
+| libcdio | [libcdio-C#138](https://github.com/libcdio/libcdio-C/pull/138): a Meson build alongside autotools, as agreed in [#127](https://github.com/libcdio/libcdio-C/issues/127) |
 | libcdio-paranoia | [libcdio-paranoia#64](https://github.com/libcdio/libcdio-paranoia/pull/64): declare `getopt` with its prototype, for C23 compilers |
 | libcdio-paranoia | [libcdio-paranoia#65](https://github.com/libcdio/libcdio-paranoia/pull/65): `jitter_read` doesn't use bytes the read didn't fill |
 | libcdio-paranoia | [libcdio-paranoia#66](https://github.com/libcdio/libcdio-paranoia/pull/66): build with MSVC |
