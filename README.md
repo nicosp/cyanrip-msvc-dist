@@ -10,17 +10,18 @@ This repository builds static [cyanrip](https://github.com/cyanreg/cyanrip)
 binaries for Linux (x86-64, musl), macOS (arm64) and Windows (x86-64, with
 both MSVC and MinGW UCRT64). They're built from branches of cyanrip and
 the libraries it needs, which carry the fixes not yet upstream (libcdio's
-from a branch in libcdio's own repository, the others' from forks). Among
+and libcdio-paranoia's from branches in their own repositories,
+libmusicbrainz's and cyanrip's from forks). Among
 them is complete pregap detection
 ([cyanrip#153](https://github.com/cyanreg/cyanrip/pull/153)), which
 upstream's builds don't have yet. Each library is a submodule:
 
-| Submodule | Branch | What it adds |
+| Submodule | Branch | What it adds to upstream |
 |---|---|---|
-| `libcdio-C` | `export-macros` | Upstream main, which has the Meson build and the Windows and Wine CD reading fixes (TOC, sessions, MCN and ISRCs), plus symbols exported through `CDIO_PUBLIC` and friends, so MSVC can build DLLs ([libcdio-C#147](https://github.com/libcdio/libcdio-C/pull/147)) |
-| `libcdio-paranoia` | `meson-export-symbols` | The same for libcdio-paranoia; binary audio output on Windows |
-| `libmusicbrainz` | `msvc-fixes` | libcurl instead of neon (`curl-port`); MSVC fixes and export macros; DLLs installed in `bin` |
-| `cyanrip` | `msvc` | Complete pregap detection; MSVC build; backslashes in paths; unreadable cover art not embedded; every track's ISRC; `+npN` after the version |
+| `libcdio-C` | `export-macros` | Symbols exported through `CDIO_PUBLIC` and friends instead of `.sym` files, so MSVC can build DLLs ([libcdio-C#147](https://github.com/libcdio/libcdio-C/pull/147)) |
+| `libcdio-paranoia` | `meson-export-symbols` | A Meson build, with static linking under `prefer_static`; symbols exported through macros |
+| `libmusicbrainz` | `msvc-fixes` | libcurl instead of neon (`curl-port`); MSVC fixes and export macros; static builds that link curl and libxml2 with their dependencies; DLLs installed in `bin` |
+| `cyanrip` | `msvc` | Complete pregap detection; MSVC build, with Windows threads in place of pthreads4w; disc images ripped without paranoia; backslashes in paths; unreadable cover art not embedded; every track's ISRC; offset search and FIFO fixes; `+npN` after the version |
 
 ## Testing
 
