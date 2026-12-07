@@ -17,7 +17,7 @@ upstream's builds don't have yet. Each library is a submodule:
 
 | Submodule | Branch | What it adds |
 |---|---|---|
-| `libcdio-C` | `export-macros` | Meson build; symbols exported through `CDIO_PUBLIC` and friends, so MSVC can build DLLs; reading CDs on Windows and under Wine (TOC, sessions, MCN and ISRCs) |
+| `libcdio-C` | `export-macros` | Upstream main, which has the Meson build and the Windows and Wine CD reading fixes (TOC, sessions, MCN and ISRCs), plus symbols exported through `CDIO_PUBLIC` and friends, so MSVC can build DLLs ([libcdio-C#147](https://github.com/libcdio/libcdio-C/pull/147)) |
 | `libcdio-paranoia` | `meson-export-symbols` | The same for libcdio-paranoia; binary audio output on Windows |
 | `libmusicbrainz` | `msvc-fixes` | libcurl instead of neon (`curl-port`); MSVC fixes and export macros; DLLs installed in `bin` |
 | `cyanrip` | `msvc` | Complete pregap detection; MSVC build; backslashes in paths; unreadable cover art not embedded; every track's ISRC; `+npN` after the version |
@@ -40,19 +40,15 @@ As of 7 December 2026.
 
 Only in the branches here, so far:
 
-- libcdio: the export macros (`export-macros`, a branch in libcdio's
-  repository, on main since the Meson build was merged, and named in
-  [libcdio-C#138](https://github.com/libcdio/libcdio-C/pull/138) as a
-  follow-up).
 - libcdio-paranoia: the Meson build, with its fixes for static linking
   with `prefer_static`, and the export macros (`meson-export-symbols`, a
   branch in [libcdio-paranoia's repository](https://github.com/libcdio/libcdio-paranoia/tree/meson-export-symbols)).
   [libcdio-paranoia#81](https://github.com/libcdio/libcdio-paranoia/issues/81)
   asks whether Meson should replace autotools or sit beside it, and
   whether to export symbols with macros: rocky prefers replacing, and
-  left it open over the weekend for comment; one reply objects to
-  Python (Meson's) becoming a build requirement. The pull request waits
-  for the outcome.
+  left it open over the weekend of 5 December for comment; the only
+  other reply objects to Python (Meson's) becoming a build requirement.
+  The pull request waits for the outcome.
 - libmusicbrainz:
   - the MSVC fixes and export macros;
   - static linking of curl and libxml2 with their own dependencies.
@@ -66,6 +62,7 @@ Proposed upstream, waiting for review or a merge:
 
 | Project | Change |
 |---|---|
+| libcdio | [libcdio-C#147](https://github.com/libcdio/libcdio-C/pull/147): mark the exported symbols in the headers (`CDIO_PUBLIC` and friends) instead of `.sym` files, so MSVC can build DLLs and static Windows builds don't re-export libcdio (the `export-macros` branch; a draft, proposed for the coming libcdio release) |
 | libcdio | [libcdio-C#146](https://github.com/libcdio/libcdio-C/pull/146): build and run `testisom2f2` with Meson too (#142 added it to autotools while #138 was open) |
 | libcdio-paranoia | [libcdio-paranoia#77](https://github.com/libcdio/libcdio-paranoia/pull/77): report the re-reads that the drive's cache answered (a draft: rocky will try it once he has a drive to hand) |
 | libmusicbrainz | [libmusicbrainz#22](https://github.com/metabrainz/libmusicbrainz/pull/22): replace libneon with libcurl, reuse connections, and set curl up on first use (the `msvc-fixes` branch is based on it) |
