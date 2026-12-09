@@ -18,7 +18,7 @@ upstream's builds don't have yet. Each library is a submodule:
 
 | Submodule | Branch | What it adds to upstream |
 |---|---|---|
-| `libcdio-C` | `export-macros` | Symbols exported through `CDIO_PUBLIC` and friends instead of `.sym` files, so MSVC can build DLLs ([libcdio-C#147](https://github.com/libcdio/libcdio-C/pull/147)) |
+| `libcdio-C` | `main` | Nothing: upstream's `main` as it is, now that the export macros are merged |
 | `libcdio-paranoia` | `meson-export-symbols` | A Meson build, with static linking under `prefer_static`; symbols exported through macros |
 | `libmusicbrainz` | `msvc-fixes` | libcurl instead of neon (`curl-port`); MSVC fixes and export macros; static builds that link curl and libxml2 with their dependencies; DLLs installed in `bin` |
 | `cyanrip` | `msvc` | Complete pregap detection; MSVC build, with Windows threads in place of pthreads4w; disc images ripped without paranoia; backslashes in paths; unreadable cover art not embedded; every track's ISRC; offset search and FIFO fixes; `+npN` after the version |
@@ -63,8 +63,6 @@ Proposed upstream, waiting for review or a merge:
 
 | Project | Change |
 |---|---|
-| libcdio | [libcdio-C#147](https://github.com/libcdio/libcdio-C/pull/147): mark the exported symbols in the headers (`CDIO_PUBLIC` and friends) instead of `.sym` files, so MSVC can build DLLs and static Windows builds don't re-export libcdio (the `export-macros` branch, proposed for the coming libcdio release) |
-| libcdio | [libcdio-C#149](https://github.com/libcdio/libcdio-C/pull/149): a multi-extent file's follow-up extents no longer copy their names into the first one's buffer, and an empty follow-up extent is refused |
 | libcdio | [libcdio-C#150](https://github.com/libcdio/libcdio-C/pull/150): BIN/CUE images with several FILEs, WAVE and MOTOROLA files, and PREGAP and POSTGAP (a draft) |
 | libcdio-paranoia | [libcdio-paranoia#77](https://github.com/libcdio/libcdio-paranoia/pull/77): report the re-reads that the drive's cache answered (a draft: rocky will try it once he has a drive to hand) |
 | libmusicbrainz | [libmusicbrainz#22](https://github.com/metabrainz/libmusicbrainz/pull/22): replace libneon with libcurl, reuse connections, and set curl up on first use (the `msvc-fixes` branch is based on it) |
@@ -99,6 +97,8 @@ In upstream now, so the branches no longer carry them as their own commits:
 | libcdio | [libcdio-C#138](https://github.com/libcdio/libcdio-C/pull/138): a Meson build alongside autotools, as agreed in [#127](https://github.com/libcdio/libcdio-C/issues/127) |
 | libcdio | [libcdio-C#146](https://github.com/libcdio/libcdio-C/pull/146): build and run `testisom2f2` with Meson too (#142 added it to autotools while #138 was open) |
 | libcdio | [libcdio-C#151](https://github.com/libcdio/libcdio-C/pull/151): two warnings that fail a build with `-Werror`; the unused `get_mcn_linux()` is built only with `USE_LINUX_MCN` |
+| libcdio | [libcdio-C#147](https://github.com/libcdio/libcdio-C/pull/147): mark the exported symbols in the headers (`CDIO_PUBLIC` and friends) instead of `.sym` files, so MSVC can build DLLs and static Windows builds don't re-export libcdio |
+| libcdio | [libcdio-C#149](https://github.com/libcdio/libcdio-C/pull/149): a multi-extent file's follow-up extents no longer copy their names into the first one's buffer, and an empty follow-up extent is refused |
 | libcdio-paranoia | [libcdio-paranoia#64](https://github.com/libcdio/libcdio-paranoia/pull/64): declare `getopt` with its prototype, for C23 compilers |
 | libcdio-paranoia | [libcdio-paranoia#65](https://github.com/libcdio/libcdio-paranoia/pull/65): `jitter_read` doesn't use bytes the read didn't fill |
 | libcdio-paranoia | [libcdio-paranoia#66](https://github.com/libcdio/libcdio-paranoia/pull/66): build with MSVC |
