@@ -19,7 +19,7 @@ upstream's builds don't have yet. Each library is a submodule:
 | Submodule | Branch | What it adds to upstream |
 |---|---|---|
 | `libcdio-C` | `main` | Nothing: upstream's `main` as it is, now that the export macros are merged |
-| `libcdio-paranoia` | `meson-export-symbols` | A Meson build, with static linking under `prefer_static`; symbols exported through macros |
+| `libcdio-paranoia` | `meson-build` | A Meson build, with static linking under `prefer_static`; symbols exported through macros |
 | `libmusicbrainz` | `msvc-fixes` | libcurl instead of neon (`curl-port`); MSVC fixes and export macros; static builds that link curl and libxml2 with their dependencies; DLLs installed in `bin` |
 | `cyanrip` | `msvc` | Complete pregap detection; MSVC build, with Windows threads in place of pthreads4w; disc images ripped without paranoia; backslashes in paths; unreadable cover art not embedded; every track's ISRC; offset search and FIFO fixes; `+npN` after the version |
 
@@ -41,15 +41,6 @@ As of 9 December 2026.
 
 Only in the branches here, so far:
 
-- libcdio-paranoia: the Meson build, with its fixes for static linking
-  with `prefer_static`, and the export macros (`meson-export-symbols`, a
-  branch in [libcdio-paranoia's repository](https://github.com/libcdio/libcdio-paranoia/tree/meson-export-symbols)).
-  [libcdio-paranoia#81](https://github.com/libcdio/libcdio-paranoia/issues/81)
-  asks whether Meson should replace autotools or sit beside it, and
-  whether to export symbols with macros: rocky prefers replacing, and
-  left it open over the weekend of 5 December for comment; the only
-  other reply objects to Python (Meson's) becoming a build requirement.
-  The pull request waits for the outcome.
 - libmusicbrainz:
   - the MSVC fixes and export macros;
   - static linking of curl and libxml2 with their own dependencies.
@@ -64,6 +55,7 @@ Proposed upstream, waiting for review or a merge:
 | Project | Change |
 |---|---|
 | libcdio | [libcdio-C#150](https://github.com/libcdio/libcdio-C/pull/150): BIN/CUE images with several FILEs, WAVE and MOTOROLA files, and PREGAP and POSTGAP (a draft) |
+| libcdio-paranoia | [libcdio-paranoia#82](https://github.com/libcdio/libcdio-paranoia/pull/82): a Meson build alongside autotools, with its fixes for static linking with `prefer_static`, and the exported symbols marked in the headers instead of `.sym` lists (the `meson-build` branch; for [#81](https://github.com/libcdio/libcdio-paranoia/issues/81), where rocky prefers replacing autotools and one reply objects to Python becoming a build requirement) |
 | libcdio-paranoia | [libcdio-paranoia#77](https://github.com/libcdio/libcdio-paranoia/pull/77): report the re-reads that the drive's cache answered (a draft: rocky will try it once he has a drive to hand) |
 | libmusicbrainz | [libmusicbrainz#22](https://github.com/metabrainz/libmusicbrainz/pull/22): replace libneon with libcurl, reuse connections, and set curl up on first use (the `msvc-fixes` branch is based on it) |
 | cyanrip | [cyanrip#153](https://github.com/cyanreg/cyanrip/pull/153): complete pregap detection (the `msvc` branch is based on it) |

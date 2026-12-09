@@ -5,7 +5,7 @@
 [submodule "libcdio-paranoia"]
 	path = libcdio-paranoia
 	url = https://github.com/libcdio/libcdio-paranoia.git
-	branch = meson-export-symbols
+	branch = meson-build
 [submodule "libmusicbrainz"]
 	path = libmusicbrainz
 	url = https://github.com/nicosp/libmusicbrainz.git
