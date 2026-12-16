@@ -19,7 +19,7 @@ upstream's builds don't have yet. Each library is a submodule:
 | Submodule | Branch | What it adds to upstream |
 |---|---|---|
 | `libcdio-C` | `main` | Nothing: upstream's `main` as it is, now that the export macros are merged |
-| `libcdio-paranoia` | `meson-build` | A Meson build, with static linking under `prefer_static`; symbols exported through macros |
+| `libcdio-paranoia` | `meson-build` | A Meson build, with static linking under `prefer_static` and separate static and shared dependencies; symbols exported through macros |
 | `libmusicbrainz` | `msvc-fixes` | libcurl instead of neon (`curl-port`); MSVC fixes and export macros; static builds that link curl and libxml2 with their dependencies; DLLs installed in `bin` |
 | `cyanrip` | `msvc` | Complete pregap detection; MSVC build, with Windows threads in place of pthreads4w; disc images ripped without paranoia; backslashes in paths; unreadable cover art not embedded; every track's ISRC; offset search and FIFO fixes; `+npN` after the version |
 
@@ -35,7 +35,7 @@ upstream's builds don't have yet. Each library is a submodule:
 
 ## Upstream status
 
-As of 9 December 2026.
+As of 16 December 2026.
 
 ### Not yet proposed
 
@@ -54,13 +54,14 @@ Proposed upstream, waiting for review or a merge:
 
 | Project | Change |
 |---|---|
+| libcdio | [libcdio-C#161](https://github.com/libcdio/libcdio-C/pull/161): with `default_library=both`, `dependency(..., static: true)` gives the static libraries (with `CDIO_STATIC` on Windows) and `static: false` the shared ones, as PCRE2's Meson build does |
 | libcdio | [libcdio-C#150](https://github.com/libcdio/libcdio-C/pull/150): BIN/CUE images with several FILEs, WAVE and MOTOROLA files, and PREGAP and POSTGAP (a draft) |
-| libcdio-paranoia | [libcdio-paranoia#82](https://github.com/libcdio/libcdio-paranoia/pull/82): a Meson build alongside autotools, with its fixes for static linking with `prefer_static`, and the exported symbols marked in the headers instead of `.sym` lists (the `meson-build` branch; for [#81](https://github.com/libcdio/libcdio-paranoia/issues/81), where rocky prefers replacing autotools and one reply objects to Python becoming a build requirement) |
-| libcdio-paranoia | [libcdio-paranoia#77](https://github.com/libcdio/libcdio-paranoia/pull/77): report the re-reads that the drive's cache answered (a draft: rocky will try it once he has a drive to hand) |
+| libcdio-paranoia | [libcdio-paranoia#82](https://github.com/libcdio/libcdio-paranoia/pull/82): a Meson build alongside autotools, with its fixes for static linking with `prefer_static`, and the exported symbols marked in the headers instead of `.sym` lists, and static and shared dependencies as in libcdio-C#161, which rocky's review asked about (the `meson-build` branch; for [#81](https://github.com/libcdio/libcdio-paranoia/issues/81), where rocky prefers replacing autotools and one reply objects to Python becoming a build requirement) |
+| libcdio-paranoia | [libcdio-paranoia#77](https://github.com/libcdio/libcdio-paranoia/pull/77): report the re-reads that the drive's cache answered (a draft: rocky's two drives showed no cache hits, but neither has the problem, so it waits for testers whose drives do) |
 | libmusicbrainz | [libmusicbrainz#22](https://github.com/metabrainz/libmusicbrainz/pull/22): replace libneon with libcurl, reuse connections, and set curl up on first use (the `msvc-fixes` branch is based on it) |
 | cyanrip | [cyanrip#153](https://github.com/cyanreg/cyanrip/pull/153): complete pregap detection (the `msvc` branch is based on it) |
 | cyanrip | [cyanrip#170](https://github.com/cyanreg/cyanrip/pull/170): rip disc images without paranoia by default |
-| cyanrip | [cyanrip#171](https://github.com/cyanreg/cyanrip/pull/171): MinGW static build fixes (cyanrip's own MinGW CI fails without them) |
+| cyanrip | [cyanrip#171](https://github.com/cyanreg/cyanrip/pull/171): MinGW static build fixes: UCRT64, LAME 4.1 from MSYS2 and for the static build, curl with Schannel (cyanrip's own MinGW CI fails without them) |
 | cyanrip | [cyanrip#172](https://github.com/cyanreg/cyanrip/pull/172): check the GitHub Actions for updates with Dependabot |
 | cyanrip | [cyanrip#173](https://github.com/cyanreg/cyanrip/pull/173): don't embed cover art FFmpeg can't read |
 | cyanrip | [cyanrip#174](https://github.com/cyanreg/cyanrip/pull/174): run the image tests in Python's UTF-8 mode |
@@ -90,6 +91,7 @@ In upstream now, so the branches no longer carry them as their own commits:
 | libcdio | [libcdio-C#146](https://github.com/libcdio/libcdio-C/pull/146): build and run `testisom2f2` with Meson too (#142 added it to autotools while #138 was open) |
 | libcdio | [libcdio-C#151](https://github.com/libcdio/libcdio-C/pull/151): two warnings that fail a build with `-Werror`; the unused `get_mcn_linux()` is built only with `USE_LINUX_MCN` |
 | libcdio | [libcdio-C#147](https://github.com/libcdio/libcdio-C/pull/147): mark the exported symbols in the headers (`CDIO_PUBLIC` and friends) instead of `.sym` files, so MSVC can build DLLs and static Windows builds don't re-export libcdio |
+| libcdio | [libcdio-C#154](https://github.com/libcdio/libcdio-C/pull/154): free what `cdtext-raw` and the tools' `--version` leak |
 | libcdio | [libcdio-C#149](https://github.com/libcdio/libcdio-C/pull/149): a multi-extent file's follow-up extents no longer copy their names into the first one's buffer, and an empty follow-up extent is refused |
 | libcdio-paranoia | [libcdio-paranoia#64](https://github.com/libcdio/libcdio-paranoia/pull/64): declare `getopt` with its prototype, for C23 compilers |
 | libcdio-paranoia | [libcdio-paranoia#65](https://github.com/libcdio/libcdio-paranoia/pull/65): `jitter_read` doesn't use bytes the read didn't fill |
