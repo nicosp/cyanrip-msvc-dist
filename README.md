@@ -94,6 +94,9 @@ In upstream now, so the branches no longer carry them as their own commits:
 | libcdio | [libcdio-C#149](https://github.com/libcdio/libcdio-C/pull/149): a multi-extent file's follow-up extents no longer copy their names into the first one's buffer, and an empty follow-up extent is refused |
 | libcdio | [libcdio-C#163](https://github.com/libcdio/libcdio-C/pull/163): `cd_types.h`, `cdinfo-linux.c` and `libcdio.spec.in` in UTF-8, not Latin-1, which fixes MSVC's C4828 warning |
 | libcdio | [libcdio-C#161](https://github.com/libcdio/libcdio-C/pull/161): with `default_library=both`, `dependency(..., static: true)` gives the static libraries (with `CDIO_STATIC` on Windows) and `static: false` the shared ones, as PCRE2's Meson build does, and the Meson build documented in `README-libcdio.md` |
+| libcdio | [libcdio-C#164](https://github.com/libcdio/libcdio-C/pull/164): split paths with `strtok_r()` (`strtok_s()` with MSVC), so that threads can look up files in ISO 9660 and UDF images at once ([#162](https://github.com/libcdio/libcdio-C/issues/162)) |
+| libcdio | [libcdio-C#165](https://github.com/libcdio/libcdio-C/pull/165): the Windows driver casts its device handle to `int` through `intptr_t`, for MSVC's C4311 warning |
+| libcdio | [libcdio-C#166](https://github.com/libcdio/libcdio-C/pull/166): the macOS driver's compiler warnings fixed; its MMC commands return `DRIVER_OP_*` codes, and the sense data a failed one copies is marked valid |
 | libcdio-paranoia | [libcdio-paranoia#64](https://github.com/libcdio/libcdio-paranoia/pull/64): declare `getopt` with its prototype, for C23 compilers |
 | libcdio-paranoia | [libcdio-paranoia#65](https://github.com/libcdio/libcdio-paranoia/pull/65): `jitter_read` doesn't use bytes the read didn't fill |
 | libcdio-paranoia | [libcdio-paranoia#66](https://github.com/libcdio/libcdio-paranoia/pull/66): build with MSVC |
