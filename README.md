@@ -35,7 +35,7 @@ upstream's builds don't have yet. Each library is a submodule:
 
 ## Upstream status
 
-As of 17 December 2026.
+As of 19 December 2026.
 
 ### Not yet proposed
 
@@ -92,6 +92,7 @@ In upstream now, so the branches no longer carry them as their own commits:
 | libcdio | [libcdio-C#147](https://github.com/libcdio/libcdio-C/pull/147): mark the exported symbols in the headers (`CDIO_PUBLIC` and friends) instead of `.sym` files, so MSVC can build DLLs and static Windows builds don't re-export libcdio |
 | libcdio | [libcdio-C#154](https://github.com/libcdio/libcdio-C/pull/154): free what `cdtext-raw` and the tools' `--version` leak |
 | libcdio | [libcdio-C#149](https://github.com/libcdio/libcdio-C/pull/149): a multi-extent file's follow-up extents no longer copy their names into the first one's buffer, and an empty follow-up extent is refused |
+| libcdio | [libcdio-C#163](https://github.com/libcdio/libcdio-C/pull/163): `cd_types.h`, `cdinfo-linux.c` and `libcdio.spec.in` in UTF-8, not Latin-1, which fixes MSVC's C4828 warning |
 | libcdio | [libcdio-C#161](https://github.com/libcdio/libcdio-C/pull/161): with `default_library=both`, `dependency(..., static: true)` gives the static libraries (with `CDIO_STATIC` on Windows) and `static: false` the shared ones, as PCRE2's Meson build does, and the Meson build documented in `README-libcdio.md` |
 | libcdio-paranoia | [libcdio-paranoia#64](https://github.com/libcdio/libcdio-paranoia/pull/64): declare `getopt` with its prototype, for C23 compilers |
 | libcdio-paranoia | [libcdio-paranoia#65](https://github.com/libcdio/libcdio-paranoia/pull/65): `jitter_read` doesn't use bytes the read didn't fill |
