@@ -35,7 +35,7 @@ upstream's builds don't have yet. Each library is a submodule:
 
 ## Upstream status
 
-As of 19 December 2026.
+As of 20 December 2026.
 
 ### Not yet proposed
 
