@@ -67,6 +67,7 @@ Proposed upstream, waiting for review or a merge:
 | cyanrip | [cyanrip#175](https://github.com/cyanreg/cyanrip/pull/175): FIFO waits re-check their condition after waking |
 | cyanrip | [cyanrip#176](https://github.com/cyanreg/cyanrip/pull/176): keep the drive offset search within its buffer and radius |
 | cyanrip | [cyanrip#177](https://github.com/cyanreg/cyanrip/pull/177): read the ISRC of every track |
+| cyanrip | [cyanrip#180](https://github.com/cyanreg/cyanrip/pull/180): overread the lead-in and lead-out without paranoia, which hangs with `-O` and an offset ([#179](https://github.com/cyanreg/cyanrip/issues/179)); not in the `msvc` branch yet |
 
 ### Merged
 
