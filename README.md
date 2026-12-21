@@ -21,7 +21,7 @@ upstream's builds don't have yet. Each library is a submodule:
 | `libcdio-C` | `main` | Nothing: upstream's `main` as it is, now that the export macros are merged |
 | `libcdio-paranoia` | `master` | Nothing: upstream's `master` as it is, now that the Meson build is merged |
 | `libmusicbrainz` | `msvc-fixes` | libcurl instead of neon (`curl-port`); MSVC fixes and export macros; static builds that link curl and libxml2 with their dependencies; DLLs installed in `bin` |
-| `cyanrip` | `msvc` | Complete pregap detection; MSVC build, with Windows threads in place of pthreads4w; disc images ripped without paranoia; backslashes in paths; unreadable cover art not embedded; every track's ISRC; offset search and FIFO fixes; `+npN` after the version |
+| `cyanrip` | `msvc` | Complete pregap detection; MSVC build, with Windows threads in place of pthreads4w; disc images ripped without paranoia; backslashes in paths; unreadable cover art not embedded; every track's ISRC; offset search and FIFO fixes; overreading without paranoia, and not into an Enhanced CD's first lead-out ([cyanrip#169](https://github.com/cyanreg/cyanrip/pull/169), by jonydevcode); `+npN` after the version |
 
 ## Testing
 
@@ -54,7 +54,7 @@ Proposed upstream, waiting for review or a merge:
 
 | Project | Change |
 |---|---|
-| libcdio | [libcdio-C#150](https://github.com/libcdio/libcdio-C/pull/150): BIN/CUE images with several FILEs, WAVE and MOTOROLA files, PREGAP and POSTGAP, and sessions from `REM SESSION` (a draft) |
+| libcdio | [libcdio-C#150](https://github.com/libcdio/libcdio-C/pull/150): BIN/CUE images with several FILEs, WAVE and MOTOROLA files, PREGAP and POSTGAP, sessions from `REM SESSION`, and EAC's Enhanced CD sheets (a draft) |
 | libcdio-paranoia | [libcdio-paranoia#77](https://github.com/libcdio/libcdio-paranoia/pull/77): report the re-reads that the drive's cache answered (a draft: rocky's two drives showed no cache hits, but neither has the problem, so it waits for testers whose drives do) |
 | libmusicbrainz | [libmusicbrainz#22](https://github.com/metabrainz/libmusicbrainz/pull/22): replace libneon with libcurl, reuse connections, and set curl up on first use (the `msvc-fixes` branch is based on it) |
 | cyanrip | [cyanrip#153](https://github.com/cyanreg/cyanrip/pull/153): complete pregap detection (the `msvc` branch is based on it) |
@@ -66,7 +66,7 @@ Proposed upstream, waiting for review or a merge:
 | cyanrip | [cyanrip#175](https://github.com/cyanreg/cyanrip/pull/175): FIFO waits re-check their condition after waking |
 | cyanrip | [cyanrip#176](https://github.com/cyanreg/cyanrip/pull/176): keep the drive offset search within its buffer and radius |
 | cyanrip | [cyanrip#177](https://github.com/cyanreg/cyanrip/pull/177): read the ISRC of every track |
-| cyanrip | [cyanrip#180](https://github.com/cyanreg/cyanrip/pull/180): overread the lead-in and lead-out without paranoia, which hangs with `-O` and an offset ([#179](https://github.com/cyanreg/cyanrip/issues/179)); not in the `msvc` branch yet |
+| cyanrip | [cyanrip#180](https://github.com/cyanreg/cyanrip/pull/180): overread the lead-in and lead-out without paranoia, which hangs with `-O` and an offset ([#179](https://github.com/cyanreg/cyanrip/issues/179)); in the `msvc` branch with cyanrip#169, its frames past an Enhanced CD's audio read the same way |
 
 ### Merged
 
