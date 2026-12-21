@@ -9,9 +9,9 @@
 This repository builds static [cyanrip](https://github.com/cyanreg/cyanrip)
 binaries for Linux (x86-64, musl), macOS (arm64) and Windows (x86-64, with
 both MSVC and MinGW UCRT64). They're built from branches of cyanrip and
-the libraries it needs, which carry the fixes not yet upstream (libcdio's
-and libcdio-paranoia's from branches in their own repositories,
-libmusicbrainz's and cyanrip's from forks). Among
+the libraries it needs, which carry the fixes not yet upstream
+(libmusicbrainz's and cyanrip's, from forks; libcdio and libcdio-paranoia
+are upstream's own). Among
 them is complete pregap detection
 ([cyanrip#153](https://github.com/cyanreg/cyanrip/pull/153)), which
 upstream's builds don't have yet. Each library is a submodule:
@@ -19,7 +19,7 @@ upstream's builds don't have yet. Each library is a submodule:
 | Submodule | Branch | What it adds to upstream |
 |---|---|---|
 | `libcdio-C` | `main` | Nothing: upstream's `main` as it is, now that the export macros are merged |
-| `libcdio-paranoia` | `meson-build` | A Meson build, with static linking under `prefer_static` and separate static and shared dependencies; symbols exported through macros |
+| `libcdio-paranoia` | `master` | Nothing: upstream's `master` as it is, now that the Meson build is merged |
 | `libmusicbrainz` | `msvc-fixes` | libcurl instead of neon (`curl-port`); MSVC fixes and export macros; static builds that link curl and libxml2 with their dependencies; DLLs installed in `bin` |
 | `cyanrip` | `msvc` | Complete pregap detection; MSVC build, with Windows threads in place of pthreads4w; disc images ripped without paranoia; backslashes in paths; unreadable cover art not embedded; every track's ISRC; offset search and FIFO fixes; `+npN` after the version |
 
@@ -35,7 +35,7 @@ upstream's builds don't have yet. Each library is a submodule:
 
 ## Upstream status
 
-As of 20 December 2026.
+As of 21 December 2026.
 
 ### Not yet proposed
 
@@ -55,7 +55,6 @@ Proposed upstream, waiting for review or a merge:
 | Project | Change |
 |---|---|
 | libcdio | [libcdio-C#150](https://github.com/libcdio/libcdio-C/pull/150): BIN/CUE images with several FILEs, WAVE and MOTOROLA files, and PREGAP and POSTGAP (a draft) |
-| libcdio-paranoia | [libcdio-paranoia#82](https://github.com/libcdio/libcdio-paranoia/pull/82): a Meson build alongside autotools, with its fixes for static linking with `prefer_static`, and the exported symbols marked in the headers instead of `.sym` lists, and static and shared dependencies as in libcdio-C#161, which rocky's review asked about (the `meson-build` branch; for [#81](https://github.com/libcdio/libcdio-paranoia/issues/81), where rocky prefers replacing autotools and one reply objects to Python becoming a build requirement) |
 | libcdio-paranoia | [libcdio-paranoia#77](https://github.com/libcdio/libcdio-paranoia/pull/77): report the re-reads that the drive's cache answered (a draft: rocky's two drives showed no cache hits, but neither has the problem, so it waits for testers whose drives do) |
 | libmusicbrainz | [libmusicbrainz#22](https://github.com/metabrainz/libmusicbrainz/pull/22): replace libneon with libcurl, reuse connections, and set curl up on first use (the `msvc-fixes` branch is based on it) |
 | cyanrip | [cyanrip#153](https://github.com/cyanreg/cyanrip/pull/153): complete pregap detection (the `msvc` branch is based on it) |
@@ -108,6 +107,7 @@ In upstream now, so the branches no longer carry them as their own commits:
 | libcdio-paranoia | [libcdio-paranoia#75](https://github.com/libcdio/libcdio-paranoia/pull/75): cd-paranoia's output buffer overflow, `-M` truncating files, and batch names |
 | libcdio-paranoia | [libcdio-paranoia#76](https://github.com/libcdio/libcdio-paranoia/pull/76): fail to open a drive with no disc, as cdparanoia does (cd-paranoia no longer loops) |
 | libcdio-paranoia | [libcdio-paranoia#79](https://github.com/libcdio/libcdio-paranoia/pull/79): check the GitHub Actions for updates with Dependabot, monthly |
+| libcdio-paranoia | [libcdio-paranoia#82](https://github.com/libcdio/libcdio-paranoia/pull/82): a Meson build alongside autotools, with static linking under `prefer_static`, the exported symbols marked in the headers instead of `.sym` lists, and static and shared dependencies as in libcdio-C#161 |
 
 ## Getting the sources
 
