@@ -35,7 +35,7 @@ upstream's builds don't have yet. Each library is a submodule:
 
 ## Upstream status
 
-As of 21 December 2026.
+As of 22 December 2026.
 
 ### Not yet proposed
 
@@ -54,7 +54,7 @@ Proposed upstream, waiting for review or a merge:
 
 | Project | Change |
 |---|---|
-| libcdio | [libcdio-C#150](https://github.com/libcdio/libcdio-C/pull/150): BIN/CUE images with several FILEs, WAVE and MOTOROLA files, PREGAP and POSTGAP, sessions from `REM SESSION`, and EAC's Enhanced CD sheets |
+| libcdio | [libcdio-C#172](https://github.com/libcdio/libcdio-C/pull/172): BIN/CUE images with several FILEs, the first of six parts of [libcdio-C#150](https://github.com/libcdio/libcdio-C/pull/150), a draft with the whole change: also WAVE and MOTOROLA files, PREGAP and POSTGAP, sessions from `REM SESSION`, and EAC's Enhanced CD sheets |
 | libcdio-paranoia | [libcdio-paranoia#77](https://github.com/libcdio/libcdio-paranoia/pull/77): report the re-reads that the drive's cache answered (a draft: rocky's two drives showed no cache hits, but neither has the problem, so it waits for testers whose drives do) |
 | libmusicbrainz | [libmusicbrainz#22](https://github.com/metabrainz/libmusicbrainz/pull/22): replace libneon with libcurl, reuse connections, and set curl up on first use (the `msvc-fixes` branch is based on it) |
 | cyanrip | [cyanrip#153](https://github.com/cyanreg/cyanrip/pull/153): complete pregap detection (the `msvc` branch is based on it) |
@@ -97,6 +97,7 @@ In upstream now, so the branches no longer carry them as their own commits:
 | libcdio | [libcdio-C#164](https://github.com/libcdio/libcdio-C/pull/164): split paths with `strtok_r()` (`strtok_s()` with MSVC), so that threads can look up files in ISO 9660 and UDF images at once ([#162](https://github.com/libcdio/libcdio-C/issues/162)) |
 | libcdio | [libcdio-C#165](https://github.com/libcdio/libcdio-C/pull/165): the Windows driver casts its device handle to `int` through `intptr_t`, for MSVC's C4311 warning |
 | libcdio | [libcdio-C#166](https://github.com/libcdio/libcdio-C/pull/166): the macOS driver's compiler warnings fixed; its MMC commands return `DRIVER_OP_*` codes, and the sense data a failed one copies is marked valid |
+| libcdio | [libcdio-C#171](https://github.com/libcdio/libcdio-C/pull/171): a MinGW build without iconv converts with the Win32 functions, as Visual Studio's does |
 | libcdio-paranoia | [libcdio-paranoia#64](https://github.com/libcdio/libcdio-paranoia/pull/64): declare `getopt` with its prototype, for C23 compilers |
 | libcdio-paranoia | [libcdio-paranoia#65](https://github.com/libcdio/libcdio-paranoia/pull/65): `jitter_read` doesn't use bytes the read didn't fill |
 | libcdio-paranoia | [libcdio-paranoia#66](https://github.com/libcdio/libcdio-paranoia/pull/66): build with MSVC |
